@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lola Miralles | Artista Ceramista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f8f6f1;
+            --dark: #2c2c2c;
+            --mid: #5a5a5a;
+            --gold: #b8956a;
+            --gold-light: rgba(184,149,106,0.12);
+            --light: #e8e6e1;
+            --white: #ffffff;
+            --sidebar: 260px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Montserrat',sans-serif; color:var(--dark); background:var(--cream); font-weight:300; line-height:1.7; display:flex; min-height:100vh; }
+
+        /* ── SIDEBAR ── */
+        #sidebar {
+            width: var(--sidebar);
+            min-width: var(--sidebar);
+            background: var(--dark);
+            min-height: 100vh;
+            position: fixed; top:0; left:0; bottom:0;
+            display: flex; flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .sidebar-logo {
+            padding: 2.5rem 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .sidebar-logo a {
+            font-family:'Cormorant Garamond',serif;
+            font-size: 1.6rem; font-weight:400;
+            color: var(--white); text-decoration:none;
+            letter-spacing: 2px; display:block;
+            transition: color .3s;
+        }
+        .sidebar-logo a:hover { color: var(--gold); }
+        .sidebar-logo span {
+            display:block; font-size:0.65rem;
+            letter-spacing:3px; text-transform:uppercase;
+            color:rgba(255,255,255,0.4); margin-top:0.3rem;
+        }
+
+        nav.sidebar-nav { padding: 1.5rem 0; flex:1; }
+        nav.sidebar-nav a {
+            display:flex; align-items:center; gap:0.8rem;
+            padding: 0.75rem 2rem;
+            color: rgba(255,255,255,0.55);
+            text-decoration:none; font-size:0.78rem;
+            letter-spacing:1.5px; text-transform:uppercase;
+            transition: all .25s; position:relative;
+            cursor:pointer;
+        }
+        nav.sidebar-nav a::before {
+            content:''; position:absolute; left:0; top:0; bottom:0;
+            width:3px; background:var(--gold);
+            transform:scaleY(0); transition:transform .25s;
+        }
+        nav.sidebar-nav a:hover,
+        nav.sidebar-nav a.active {
+            color:var(--white);
+            background:rgba(255,255,255,0.04);
+        }
+        nav.sidebar-nav a.active::before { transform:scaleY(1); }
+        nav.sidebar-nav a .nav-icon { font-size:0.9rem; opacity:0.6; width:16px; text-align:center; }
+
+        .sidebar-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size:0.7rem; color:rgba(255,255,255,0.25);
+            letter-spacing:1px;
+        }
+
+        /* ── MAIN ── */
+        #main {
+            margin-left: var(--sidebar);
+            flex:1; min-height:100vh;
+        }
+
+        /* ── PAGES ── */
+        .page { display:none; }
+        .page.active { display:block; }
+
+        /* ── SHARED ── */
+        .page-inner {
+            max-width:1100px; margin:0 auto;
+            padding: 4rem 3.5rem;
+        }
+        .page-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:3rem; font-weight:400;
+            letter-spacing:2px; margin-bottom:0.5rem;
+        }
+        .page-divider {
+            width:50px; height:1px;
+            background:var(--gold);
+            margin-bottom:3rem;
+        }
+        .section-sub {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.6rem; font-weight:400;
+            color:var(--dark); margin:2.5rem 0 1rem;
+            padding-bottom:0.4rem;
+            border-bottom:1px solid var(--light);
+        }
+
+        /* ── INICIO (hero) ── */
+        #page-inicio {
+            min-height:100vh;
+            background:linear-gradient(rgba(44,44,44,0.5),rgba(44,44,44,0.4)),
+                url('https://static.wixstatic.com/media/d5f012_d279dbadf20c4f2da1631bd089258c9c.jpg/v1/fill/w_1200,h_800,al_c,q_90,enc_avif,quality_auto/d5f012_d279dbadf20c4f2da1631bd089258c9c.jpg');
+            background-size:cover; background-position:center;
+            display:flex; align-items:center; justify-content:center; text-align:center;
+            color:var(--white);
+        }
+        .hero-content { padding:2rem; max-width:700px; }
+        .hero-content h1 {
+            font-family:'Cormorant Garamond',serif;
+            font-size:5.5rem; font-weight:300;
+            letter-spacing:4px; margin-bottom:0.8rem;
+            animation: fadeUp .9s ease both;
+        }
+        .hero-content .sub {
+            font-size:1rem; letter-spacing:5px;
+            text-transform:uppercase; opacity:.85;
+            animation: fadeUp .9s ease .2s both;
+        }
+        .hero-content .quote {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.2rem; font-style:italic;
+            opacity:.85; margin:2rem 0;
+            animation: fadeUp .9s ease .4s both;
+        }
+        .hero-btn {
+            display:inline-block; padding:.9rem 2.5rem;
+            border:1px solid rgba(255,255,255,0.5);
+            color:var(--white); text-decoration:none;
+            font-size:0.8rem; letter-spacing:2px; text-transform:uppercase;
+            transition:all .3s; cursor:pointer; background:none;
+            font-family:'Montserrat',sans-serif;
+            animation: fadeUp .9s ease .6s both;
+        }
+        .hero-btn:hover { background:var(--gold); border-color:var(--gold); }
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(25px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+
+        /* ── BIOGRAFIA ── */
+        #page-biografia { background:var(--cream); }
+        .bio-grid {
+            display:grid; grid-template-columns:1fr 380px;
+            gap:4rem; align-items:start;
+        }
+        .bio-text p { margin-bottom:1.4rem; color:var(--mid); font-size:1.05rem; line-height:1.9; }
+        .bio-quote {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.25rem; font-style:italic;
+            color:var(--gold); padding:1.2rem 1.5rem;
+            border-left:3px solid var(--gold);
+            margin:2rem 0;
+        }
+        .bio-img { position:relative; }
+        .bio-img::before {
+            content:''; position:absolute;
+            top:-12px; left:-12px; right:12px; bottom:12px;
+            border:1px solid var(--gold); opacity:.35; z-index:0;
+        }
+        .bio-img img { width:100%; position:relative; z-index:1; box-shadow:0 15px 50px rgba(0,0,0,.15); }
+        .bio-sig { margin-top:1.5rem; font-size:.9rem; color:var(--mid); }
+
+        /* ── OBRAS (gallery) ── */
+        #page-obras { background:var(--white); }
+        .filter-row {
+            display:flex; gap:.7rem; flex-wrap:wrap; margin-bottom:2.5rem;
+        }
+        .filter-btn {
+            padding:.45rem 1.3rem;
+            border:1px solid var(--light); background:none;
+            font-family:'Montserrat',sans-serif;
+            font-size:.75rem; letter-spacing:1px; text-transform:uppercase;
+            color:var(--mid); cursor:pointer; transition:all .3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background:var(--gold); border-color:var(--gold); color:var(--white);
+        }
+        .gallery-grid {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem;
+        }
+        .gallery-item {
+            position:relative; overflow:hidden;
+            aspect-ratio:1; background:var(--light); cursor:pointer;
+        }
+        .gallery-item.hidden { display:none; }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+        .gallery-item:hover img { transform:scale(1.07); }
+        .gallery-item .goverlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 60%);
+            opacity:0; transition:opacity .3s;
+            display:flex; flex-direction:column; justify-content:flex-end; padding:1rem;
+        }
+        .gallery-item:hover .goverlay { opacity:1; }
+        .gallery-item .goverlay h3 {
+            font-family:'Cormorant Garamond',serif;
+            color:var(--white); font-size:1.2rem; font-weight:400;
+        }
+
+        /* ── TÉCNICAS ── */
+        #page-tecnicas { background:var(--cream); }
+        .tecnicas-grid {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+        }
+        .tecnica-card {
+            background:var(--white); padding:2rem;
+            border-bottom:3px solid transparent;
+            transition:all .3s;
+        }
+        .tecnica-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,.08); }
+        .tecnica-card h3 {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.4rem; margin-bottom:.8rem; color:var(--dark);
+        }
+        .tecnica-card p { font-size:.88rem; color:var(--mid); line-height:1.7; }
+        .tecnica-num {
+            font-family:'Cormorant Garamond',serif;
+            font-size:3rem; color:var(--gold); opacity:.25;
+            line-height:1; margin-bottom:.5rem;
+        }
+
+        /* ── CURRICULUM ── */
+        #page-curriculum { background:var(--white); }
+        .cv-cols { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+        .cv-block { margin-bottom:2.5rem; }
+        .cv-block h3 {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.5rem; color:var(--dark);
+            margin-bottom:1rem; padding-bottom:.4rem;
+            border-bottom:1px solid var(--light);
+        }
+        .cv-block ul { list-style:none; }
+        .cv-block li {
+            padding:.4rem 0 .4rem 1.2rem;
+            position:relative; color:var(--mid); font-size:.9rem;
+        }
+        .cv-block li::before { content:'—'; position:absolute; left:0; color:var(--gold); }
+
+        /* ── PREMIOS ── */
+        #page-premios { background:var(--cream); }
+        .premios-list { max-width:700px; }
+        .premio-item {
+            display:grid; grid-template-columns:80px 1fr;
+            gap:1.5rem; padding:1.5rem 0;
+            border-bottom:1px solid var(--light);
+            align-items:start;
+        }
+        .premio-year {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.8rem; color:var(--gold); font-weight:300;
+        }
+        .premio-desc { font-size:.95rem; color:var(--mid); line-height:1.6; }
+        .premio-desc strong { color:var(--dark); font-weight:400; }
+
+        /* ── MURALES ── */
+        #page-murales { background:var(--white); }
+        .murales-table { width:100%; border-collapse:collapse; }
+        .murales-table th {
+            text-align:left; font-size:.72rem; letter-spacing:2px;
+            text-transform:uppercase; color:var(--mid);
+            padding:.8rem 1rem; border-bottom:2px solid var(--light);
+            font-weight:400;
+        }
+        .murales-table td {
+            padding:.9rem 1rem; border-bottom:1px solid var(--light);
+            font-size:.9rem; color:var(--mid);
+            transition:background .2s;
+        }
+        .murales-table tr:hover td { background:var(--cream); }
+        .murales-table td:first-child {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.3rem; color:var(--gold); font-weight:300;
+        }
+
+        /* ── EXPOSICIONES ── */
+        #page-exposiciones { background:var(--cream); }
+        .expo-tabs {
+            display:flex; gap:.5rem; margin-bottom:2.5rem; flex-wrap:wrap;
+        }
+        .expo-tab {
+            padding:.45rem 1.3rem;
+            border:1px solid var(--light); background:none;
+            font-family:'Montserrat',sans-serif;
+            font-size:.75rem; letter-spacing:1px; text-transform:uppercase;
+            color:var(--mid); cursor:pointer; transition:all .3s;
+        }
+        .expo-tab.active, .expo-tab:hover { background:var(--gold); border-color:var(--gold); color:var(--white); }
+
+        .expo-panel { display:none; }
+        .expo-panel.active { display:block; }
+
+        /* Timeline vertical */
+        .timeline-v { position:relative; padding-left:2rem; }
+        .timeline-v::before {
+            content:''; position:absolute; left:0; top:0; bottom:0;
+            width:1px; background:linear-gradient(to bottom,var(--gold),transparent);
+        }
+        .tl-item { position:relative; margin-bottom:2rem; padding-left:1.5rem; }
+        .tl-item::before {
+            content:''; position:absolute; left:-2.4rem; top:.4rem;
+            width:10px; height:10px; border-radius:50%;
+            background:var(--gold); border:2px solid var(--cream);
+            box-shadow:0 0 0 2px var(--gold);
+        }
+        .tl-year {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.1rem; color:var(--gold); display:block; margin-bottom:.2rem;
+        }
+        .tl-title { font-size:.95rem; color:var(--dark); font-weight:400; }
+        .tl-place { font-size:.82rem; color:var(--mid); margin-top:.1rem; }
+
+        /* Expo cards con imágenes */
+        .expo-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; }
+        .expo-card {
+            background:var(--white); overflow:hidden;
+            transition:box-shadow .3s, transform .3s;
+        }
+        .expo-card:hover { box-shadow:0 12px 40px rgba(0,0,0,.1); transform:translateY(-3px); }
+        .expo-card-imgs {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+            height:160px;
+        }
+        .expo-card-imgs img {
+            width:100%; height:100%; object-fit:cover; cursor:pointer;
+            transition:opacity .3s;
+        }
+        .expo-card-imgs img:hover { opacity:.85; }
+        .expo-card-imgs img:first-child { grid-column:span 2; }
+        .expo-card-body { padding:1.3rem 1.5rem; }
+        .expo-card-year { font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--gold); letter-spacing:2px; }
+        .expo-card-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; margin:.2rem 0 .3rem; }
+        .expo-card-place { font-size:.78rem; letter-spacing:1px; text-transform:uppercase; color:var(--mid); }
+        .expo-card-desc { font-size:.85rem; color:var(--mid); margin-top:.8rem; line-height:1.6; }
+
+        /* ── NOTICIAS ── */
+        #page-noticias { background:var(--white); }
+        .noticias-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; }
+        .noticia-card {
+            border:1px solid var(--light); padding:1.8rem;
+            transition:all .3s; position:relative;
+        }
+        .noticia-card:hover { border-color:var(--gold); box-shadow:0 8px 30px rgba(0,0,0,.07); }
+        .noticia-tag {
+            display:inline-block; font-size:.65rem; letter-spacing:2px;
+            text-transform:uppercase; background:var(--gold-light);
+            color:var(--gold); padding:.25rem .7rem; margin-bottom:.8rem;
+        }
+        .noticia-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.35rem; margin-bottom:.5rem; line-height:1.3;
+        }
+        .noticia-desc { font-size:.85rem; color:var(--mid); line-height:1.6; margin-bottom:1rem; }
+        .noticia-link {
+            font-size:.75rem; letter-spacing:1.5px; text-transform:uppercase;
+            color:var(--gold); text-decoration:none;
+            display:inline-flex; align-items:center; gap:.4rem;
+        }
+        .noticia-link:hover { color:var(--dark); }
+        .noticia-source { font-size:.72rem; color:rgba(90,90,90,.5); margin-top:.5rem; }
+
+        /* ── CONTACTO ── */
+        #page-contacto { background:var(--cream); }
+        .contacto-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+        .contact-info-block { display:flex; flex-direction:column; gap:1.2rem; }
+        .contact-row { display:flex; gap:1rem; align-items:center; }
+        .contact-label { font-size:.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--mid); min-width:80px; }
+        .contact-val { color:var(--dark); }
+        .contact-val a { color:var(--gold); text-decoration:none; }
+        .contact-val a:hover { color:var(--dark); }
+        .social-row { display:flex; gap:.8rem; margin-top:1rem; }
+        .social-row a {
+            width:40px; height:40px; border:1px solid var(--light); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--mid); text-decoration:none; transition:all .3s;
+        }
+        .social-row a:hover { background:var(--gold); border-color:var(--gold); color:var(--white); }
+        .contact-form-box { background:var(--white); padding:2.5rem; position:relative; }
+        .contact-form-box::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background:linear-gradient(to right,var(--gold),#d4a574,var(--gold));
+        }
+        .form-group { margin-bottom:1.3rem; }
+        .form-group label { display:block; margin-bottom:.4rem; font-size:.8rem; letter-spacing:.5px; }
+        .form-group input, .form-group textarea {
+            width:100%; padding:.8rem; border:1px solid var(--light);
+            border-bottom:2px solid var(--light); background:var(--cream);
+            font-family:'Montserrat',sans-serif; font-size:.9rem;
+            outline:none; transition:border-color .3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-bottom-color:var(--gold); background:var(--white); }
+        .form-group textarea { min-height:130px; resize:vertical; }
+        .submit-btn {
+            background:var(--gold); color:var(--white); border:none;
+            padding:.9rem 2.5rem; font-family:'Montserrat',sans-serif;
+            font-size:.8rem; letter-spacing:2px; text-transform:uppercase;
+            cursor:pointer; transition:background .3s;
+        }
+        .submit-btn:hover { background:var(--dark); }
+
+        /* ── LIGHTBOX ── */
+        #lightbox {
+            position:fixed; inset:0; background:rgba(0,0,0,.95);
+            z-index:9999; display:flex; align-items:center; justify-content:center;
+            opacity:0; visibility:hidden; transition:all .35s;
+        }
+        #lightbox.open { opacity:1; visibility:visible; }
+        #lightbox img {
+            max-width:90vw; max-height:85vh; object-fit:contain;
+            transform:scale(.85); transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+            box-shadow:0 30px 80px rgba(0,0,0,.5);
+        }
+        #lightbox.open img { transform:scale(1); }
+        #lb-close {
+            position:absolute; top:1.5rem; right:2rem;
+            color:white; font-size:2rem; cursor:pointer;
+            background:none; border:none; opacity:.7; transition:all .3s; line-height:1;
+        }
+        #lb-close:hover { opacity:1; transform:rotate(90deg); }
+        #lb-prev, #lb-next {
+            position:absolute; top:50%; transform:translateY(-50%);
+            color:white; background:none; border:1px solid rgba(255,255,255,.3);
+            width:46px; height:46px; cursor:pointer; font-size:1.3rem;
+            display:flex; align-items:center; justify-content:center;
+            transition:all .3s;
+        }
+        #lb-prev { left:2rem; } #lb-next { right:2rem; }
+        #lb-prev:hover, #lb-next:hover { background:var(--gold); border-color:var(--gold); }
+        #lb-caption {
+            position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+            font-family:'Cormorant Garamond',serif; font-size:1.2rem;
+            color:rgba(255,255,255,.75); letter-spacing:2px;
+        }
+
+        /* ── HAMBURGER (mobile) ── */
+        #hamburger {
+            display:none; position:fixed; top:1rem; left:1rem; z-index:200;
+            background:var(--dark); border:none; color:white;
+            width:44px; height:44px; font-size:1.3rem; cursor:pointer;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:900px) {
+            :root { --sidebar:0px; }
+            #sidebar { transform:translateX(-260px); width:260px; transition:transform .3s; }
+            #sidebar.open { transform:translateX(0); }
+            #main { margin-left:0; }
+            #hamburger { display:flex; align-items:center; justify-content:center; }
+            .bio-grid, .cv-cols, .contacto-grid, .expo-cards, .noticias-grid { grid-template-columns:1fr; }
+            .gallery-grid { grid-template-columns:repeat(2,1fr); }
+            .tecnicas-grid { grid-template-columns:1fr; }
+            .hero-content h1 { font-size:3.5rem; }
+            .page-inner { padding:3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<button id="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+    <div class="sidebar-logo">
+        <a href="#" onclick="navigate('inicio')">Lola Miralles</a>
+        <span>Artista Ceramista</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" onclick="navigate('inicio');return false;" class="active" data-page="inicio"><span class="nav-icon">◈</span> Inicio</a>
+        <a href="#" onclick="navigate('biografia');return false;" data-page="biografia"><span class="nav-icon">◇</span> Biografía</a>
+        <a href="#" onclick="navigate('obras');return false;" data-page="obras"><span class="nav-icon">◫</span> Obras</a>
+        <a href="#" onclick="navigate('tecnicas');return false;" data-page="tecnicas"><span class="nav-icon">◎</span> Técnicas</a>
+        <a href="#" onclick="navigate('curriculum');return false;" data-page="curriculum"><span class="nav-icon">◉</span> Currículum</a>
+        <a href="#" onclick="navigate('premios');return false;" data-page="premios"><span class="nav-icon">◆</span> Premios</a>
+        <a href="#" onclick="navigate('murales');return false;" data-page="murales"><span class="nav-icon">▦</span> Murales</a>
+        <a href="#" onclick="navigate('exposiciones');return false;" data-page="exposiciones"><span class="nav-icon">◳</span> Exposiciones</a>
+        <a href="#" onclick="navigate('noticias');return false;" data-page="noticias"><span class="nav-icon">◰</span> Noticias</a>
+        <a href="#" onclick="navigate('contacto');return false;" data-page="contacto"><span class="nav-icon">◱</span> Contacto</a>
+    </nav>
+    <div class="sidebar-footer">&copy; 2026 Lola Miralles</div>
+</aside>
+
+<!-- Main -->
+<div id="main">
+
+<!-- ── INICIO ── -->
+<div id="page-inicio" class="page active">
+    <div style="min-height:100vh;background:linear-gradient(rgba(44,44,44,0.5),rgba(44,44,44,0.4)),url('https://static.wixstatic.com/media/d5f012_d279dbadf20c4f2da1631bd089258c9c.jpg/v1/fill/w_1200,h_800,al_c,q_90,enc_avif,quality_auto/d5f012_d279dbadf20c4f2da1631bd089258c9c.jpg') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;">
+        <div class="hero-content">
+            <h1>Lola Miralles</h1>
+            <p class="sub">Artista Ceramista · Valencia</p>
+            <p class="quote">"Con gran sensibilidad sabe armonizar y conjugar toda su capacidad creadora, obteniendo resultados sorprendentes"</p>
+            <button class="hero-btn" onclick="navigate('obras');return false;">Ver obras</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── BIOGRAFIA ── -->
+<div id="page-biografia" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Biografía</h2>
+        <div class="page-divider"></div>
+        <div class="bio-grid">
+            <div class="bio-text">
+                <p>Lola Miralles es artista por vocación y voluntad. Su vida ha sido una entrega infatigable, con dedicación, inquietud y esfuerzos admirables, con la noble necesidad de obtener el conocimiento de las técnicas y penetrar en el misterio y la magia de las artes plásticas.</p>
+                <p>Domina a la perfección la difícil técnica de la acuarela, trata admirablemente el óleo, conoce las técnicas del grabado y la escultura, pero sobre todo, donde Miralles siente su verdadera pasión es por el complejo y enigmático mundo de la cerámica.</p>
+                <div class="bio-quote">"Años de estudio, interés, curiosidad e investigación, han hecho que pueda alcanzar el conocimiento y formación precisa de los secretos de los óxidos, esmaltes, arcillas y el dominio del fuego."</div>
+                <p>Su formación como grabadora le permitió desarrollar una línea de investigación única: la aplicación del grabado al arte de la cerámica. Trabajando con planchas de zinc y cobre, realizando transferencias sobre porcelana y loza, y creando calcomanías mediante fotopolímeros, sus obras consiguen un aspecto fotográfico que sorprende al espectador.</p>
+                <p>Desde 1975 ejerció como profesora en la Escuela de Cerámica de Manises (EASCM), donde formó a generaciones de ceramistas. Tras su jubilación, continúa investigando y creando con la misma pasión de siempre.</p>
+                <div class="bio-sig"><strong>Antonio Tomás Sanmartín</strong><br>Catedrático de la Facultad de Bellas Artes</div>
+            </div>
+            <div class="bio-img">
+                <img src="https://static.wixstatic.com/media/d5f012_6cb819303e6f417c9c535689018e100e.jpg/v1/fill/w_600,h_700,al_c,q_90,enc_avif,quality_auto/d5f012_6cb819303e6f417c9c535689018e100e.jpg" alt="Lola Miralles">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── OBRAS ── -->
+<div id="page-obras" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Obras</h2>
+        <div class="page-divider"></div>
+        <div class="filter-row">
+            <button class="filter-btn active" data-filter="Retratos">Retratos</button>
+            <button class="filter-btn" data-filter="Platos">Platos</button>
+            <button class="filter-btn" data-filter="Peonzas">Peonzas</button>
+            <button class="filter-btn" data-filter="Maniquíes">Maniquíes</button>
+            <button class="filter-btn" data-filter="Murales">Murales</button>
+            <button class="filter-btn" data-filter="Cráneos">Cráneos</button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- RETRATOS -->
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_0251f90b24ac4b1ea4a82b4b7a0da764.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_0776fbbe185546209fe0e8ac21192a0d.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_0a7d0f79a3724813ba4f8ad1030b60e8.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_13237d6174d64559a55c83269b35ef7b.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_260932c788584915854f985a967e0181.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_29dc55b46bf14910ba8357256ce565be.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_390299d9699d47d9a9bf8f3f9d1225b7.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_445df992f33f47a2b253e8150f97ce16.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_478da88417db412891683960f2033a36.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_4cf0341ade824c0b87cc4583bf99d34c.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_57ccadad90eb444683d1a9eda8012fe0.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_5f0ef7b0ea704bf1b8615210313901b6.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_64c6e9973801423a8076c9d9933502ed.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_6692c590fd3441db8e87e27a466d730c.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_67caeb3212d246c5b06d84ec6fbb7042.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_7955446bedfc482aaaa411737a3726b9.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_7ba6e88d24a34b328fefb3ad8f9c8ac5.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_895ca31b93474b6f93a4c015c5a2e628.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_97d20362322f41609f4c4a7f6e38abe0.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_a047bb3a4fa343e29a9ca261d03081b2.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_c7db394e726d4e5eacbe29391d22d479.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_d40af6887eae4832832d8acc1194369d.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_d48d39a0d94e4c73bf37364c356edc35.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_e83a386c4ee1494385dc0dc06082de18.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <div class="gallery-item" data-series="Retratos"><img src="images/retratos/d5f012_eeb2dd8c0ce24b0296ba580962c3d725.jpg" alt="Retrato"><div class="goverlay"><h3>Retratos</h3></div></div>
+            <!-- PLATOS -->
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_1879d63e7c5948b1ac734cb72f237187_mv2_d_2930_2940_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_31a2be0fa3934963a927441c1e4ab146.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_35ca80dec49340e39d9fe516244e4c7d.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_4b58d4d94dbb491bb2d818ed373ba3fd.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_4f4c5401aaf8426484a4032dc72bbc2f.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_501d5c9a5c494c8f8c16bff49ad27b39.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_593460d28e1e4cf68a88fe5c8a804d13.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_603e94061d474adeb780d1ea9af06214.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_6245197d132a4bb191055724c4bcfcb3.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_7559a1b349d345f6ac7d98108b02e6bf.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_7cd3fb038bd0453ea51b8443e315e079.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_84cfc106b89f4855a0077873f808a93c.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_89bae38c89ed4c36a9557a743cfaaa73_mv2_d_2851_2824_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_930f7c48a23541ac91e20a343ac7d64a.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_9c0a92ade73d4ff5bca6068840587af0.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_a72bde81e8384bc0bf46268084359d46_mv2_d_3338_3313_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_aaef6f25c6bd44c596f2bf084e7163ab.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_ab185d1ece4048ac82d956e8fbf3d6cc_mv2_d_3292_3030_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_acb26c4833724c4d8477780beb699231.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_af6bd96fc1b34027baf7d13572c76d9d_mv2_d_3044_2984_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_b45842b256bd4bb3b62ebaac9e9d0ea8.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_b97fe05d5063449cb647f8dc8fb10338_mv2_d_2979_2888_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_bfad40ccbfe04bfaabacec3dfb82659d_mv2_d_3368_3052_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_e06e678e1a7c45dc9892d274a6fa9c11_mv2_d_2912_3018_s_4_2.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <div class="gallery-item" data-series="Platos"><img src="images/platos/d5f012_fecfa9e109a5455dbe8dd46c837f2eec.jpg" alt="Plato"><div class="goverlay"><h3>Platos</h3></div></div>
+            <!-- PEONZAS -->
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_00a39683a72f4e0c83b225357f9bd7ce.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_0b76bc11bf174c92a1fe96c5a4709c28.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_131ca8ab48704ec98f3bd1551e0fa57a.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_21db27e4d86c4f788ffe719364faf556.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_24903301689e4e9c801f8ff70328dce4.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_3a783bcbef9241489dcc24d64eca530a.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_4130748ccb614622b8d67f3d079279ef.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_4ab3565496f74ad2ab4775692a79df4b.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_545cceac618646f7b87416e5d5941904.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_6577d193d7994d7e9a35693f7d1aac8e.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_7dec892129874e1d8c4d4d729ef1a3be.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_7f9590ff31e74ae6a120579ffff49219.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_81b73b5749dc4a7aa45819a564ad6b95.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_82b247cb9e774480b1316ff7d9cd6879.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_9ee63ac4e3f14e25bd6637bf7ed6242a.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_a1680d8da76f4f928c1925abdc0cbbe0.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_a48e25b8378e40d097951ab7523de42a.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_ba6aa4dcdc86447488f6a5394fcceeab.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_c1b33c2a680f4c0d9e79001241515a89.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_c765a91803fc4cc1986050cd5d23b195.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_d62d84e602ca43e7b345ab16502b7377.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_e174def9cfa44fedad520850dfc030f0.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_e9e5703a093c46cca398f24186bcf762.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_f716e97e86054a02aa4b54d4a24aff6d.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <div class="gallery-item" data-series="Peonzas"><img src="images/peonzas/d5f012_f97b7a319b364b57b692a91ae8935b7a.jpg" alt="Peonza"><div class="goverlay"><h3>Peonzas</h3></div></div>
+            <!-- MANIQUÍES -->
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_001e6e9da6d44849a46c0b9915aa32e8.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_102d956a84d44578989f600e6cded86e.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_10a1356ca6e9428b92592150344bf25f.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_12686d217d5e4c57b207836027f6da68.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_13b2e411e43a48ae870aefb626db486f.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_168a3fdf0ccb45e1b8f9ac8ce9204f8c.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_1e097b3d67f14b5e8dd8709662822228.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_1f47118611d642ccb411ff079ba57d34.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_2192143698b74eaab87692a85049adae.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_26e0cf5aed7341c0a0ef8202fec1c690.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_4168af58d70b47e3a1fa37898e1b7dcb.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_697d15dfa27d4caebd9722c828b401e8.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_6c622403cda5415ab013054bb21380b4.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_6d89c4eb153c4115ad796e36905976f9.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_70e1ed3624484abfae90de7a441cd15d.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_763985e4d16d4adba8132d8cd071db1e.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_877dcf83a26e47d291913387c1aeb380.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_8b442f35b19047e189b82dde3f310fdb.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_8e6030c83e524af7b8b0f1143124ad8a.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_b08aa45ea202454cbe5c444b519ec5c5.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_c46e7a89b77e4a279c35075490ea4c31.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_d7b8307642d54f2ca4774db1a58b989d.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_dd47664e53974671976003f92b3c54f6.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_e25ba08882c7448ea3122b4ad26bd493.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <div class="gallery-item" data-series="Maniquíes"><img src="images/maniquies/d5f012_e4028c58a08e44b4a36350187f998046.jpg" alt="Maniquí"><div class="goverlay"><h3>Maniquíes</h3></div></div>
+            <!-- MURALES (galería) -->
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_04aafcbd78614939aa97b49bed760a59.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_3527e370315549f884af107ad6fe02dc.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_4c0713eb42d44fc589f72bb593e9b0a0.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_538615418e074e5ea7c4b65419221244.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_5ab3664cbba14bd589c0a125b9ef0e66.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_8ff6f665b9ef401f90ccef459a6970ef.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_a008aea24a34406985291cdcabcee231.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_bd2bf200d9d1455b89c089a67e520e45.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_c3f6da56ded04ceebeba14c307e91a02.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_c5c167babfa542c095db17f8f0ca75d4.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_cb6fd829c18e488799de3336730d416e.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <div class="gallery-item" data-series="Murales"><img src="images/murales/d5f012_dcb2b9532179444c853756ca1626edd0.jpg" alt="Mural"><div class="goverlay"><h3>Murales</h3></div></div>
+            <!-- CRÁNEOS -->
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_01499ccf2a7d476194d2dbe456137be7.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_1784bbfa692b4a24b6182fa14319b208.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_20c171b7570745adbe2d4030c9b24fe2.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_3a4e1d5d5f4d4552aa0b42e83e89a575.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_7ba894c69a9f4b8bb930c7d5109ef3c4.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_8d728d4446ed46e2a6405b689f25889f.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_913b5d078bc841918eff61f63d8e2d38.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_979e294987754808b2536bcf22ac7fa9.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_a0e2575148f64755ae9759657e3184ad.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_b74427d581bf40959479fdc9dd7d0047.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_b8af2f20272847d59cb5f3ea047b59bc.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+            <div class="gallery-item" data-series="Cráneos"><img src="images/craneos/d5f012_f9a97dc23716415c95ffdec145ae368d.jpg" alt="Cráneo"><div class="goverlay"><h3>Cráneos</h3></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ── TÉCNICAS ── -->
+<div id="page-tecnicas" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Técnicas</h2>
+        <div class="page-divider"></div>
+        <p style="color:var(--mid);max-width:700px;margin-bottom:3rem;font-size:1.05rem;">La investigación de Lola Miralles se centra en la aplicación del grabado al arte de la cerámica, fusionando dos disciplinas con resultados únicos.</p>
+        <div class="tecnicas-grid">
+            <div class="tecnica-card"><div class="tecnica-num">01</div><h3>Grabado Calcográfico</h3><p>Utiliza planchas de zinc y cobre para crear matrices que transfiere sobre porcelana y loza, obteniendo texturas y líneas de gran precisión.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">02</div><h3>Fotopolímeros</h3><p>Creación de calcomanías (calcas) mediante fotopolímeros, que permiten reproducir imágenes fotográficas sobre cerámica con aspecto casi fotocerámico.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">03</div><h3>Serigrafía Cerámica</h3><p>Aplicación de serigrafía directamente sobre piezas cerámicas, técnica que domina desde su formación en la Escuela de Cerámica de Manises.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">04</div><h3>Litografía</h3><p>Técnica de impresión planográfica adaptada al soporte cerámico, que permite obtener medios tonos y gradientes de gran riqueza expresiva.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">05</div><h3>Xilografía y Estampación</h3><p>Grabado en madera y estampación directa en relieve e intaglio sobre pastas cerámicas con diferentes esmaltes y temperaturas de cocción.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">06</div><h3>Rakú</h3><p>Técnica japonesa de cocción rápida que produce efectos únicos de craquelado y ahumado. Impartió talleres de rakú en la Facultad de Bellas Artes de Valencia.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">07</div><h3>Transferencias Digitales</h3><p>Impresión digital e papel electrográfico transferido sobre cerámica, integrando las nuevas tecnologías en los procesos artesanales tradicionales.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">08</div><h3>Trepas</h3><p>Técnica de plantillas (stencils) aplicadas con aerógrafo o pincel sobre soportes cerámicos. Impartió talleres especializados junto a Karine Pascual.</p></div>
+            <div class="tecnica-card"><div class="tecnica-num">09</div><h3>Acuarela y Óleo</h3><p>Además de la cerámica, domina la acuarela y el óleo. Múltiples primeros premios en concursos de pintura al aire libre desde 1958.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ── CURRÍCULUM ── -->
+<div id="page-curriculum" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Currículum</h2>
+        <div class="page-divider"></div>
+        <div class="cv-cols">
+            <div>
+                <div class="cv-block">
+                    <h3>Formación Académica</h3>
+                    <ul>
+                        <li>Licenciada en Bellas Artes de San Carlos — Dibujo y Grabado</li>
+                        <li>Perito Ceramista — Escuela de Cerámica de Manises</li>
+                        <li>Cerámica y joyería — Escuela de Artes Aplicadas y Oficios Artísticos, Valencia</li>
+                        <li>Estudios de doctorado — Facultad de Bellas Artes de San Carlos</li>
+                    </ul>
+                </div>
+                <div class="cv-block">
+                    <h3>Experiencia Docente</h3>
+                    <ul>
+                        <li>Profesora de Dibujo — IEM de Lorca, Murcia</li>
+                        <li>Profesora de Dibujo — Colegio del Ministerio del Aire, Valencia</li>
+                        <li>Desde 1975 — Escuela de Cerámica de Manises (EASCM)</li>
+                    </ul>
+                </div>
+                <div class="cv-block">
+                    <h3>Cursos y Talleres Impartidos</h3>
+                    <ul>
+                        <li>1989 — Taller de Cerámica, C.E.P. Valencia</li>
+                        <li>1990 — Taller de Rakú, C.E.P. Valencia</li>
+                        <li>1991 — Taller de Modelado, Quart de Poblet</li>
+                        <li>1994 — Taller de Rakú, Facultad BB.AA. / UPV Valencia</li>
+                        <li>1996 — Restauración de murales, Colegio San Juan de Ribera, Burjasot</li>
+                        <li>1999 — Cerámica Tradicional, CEFIRE Alicante</li>
+                        <li>2015 — Taller de Trepas (con Karine Pascual), Quart de Poblet</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="cv-block">
+                    <h3>Asociaciones</h3>
+                    <ul>
+                        <li>ANPEC — Asociación Nacional de Profesionales de Cerámica</li>
+                        <li>Arte en Red — Colectivo artístico de cerámica valenciana</li>
+                    </ul>
+                </div>
+                <div class="cv-block">
+                    <h3>Técnicas Dominadas</h3>
+                    <ul>
+                        <li>Grabado calcográfico (zinc y cobre)</li>
+                        <li>Serigrafía y calcas con fotopolímeros</li>
+                        <li>Litografía aplicada a cerámica</li>
+                        <li>Xilografía y estampación en relieve</li>
+                        <li>Transferencias digitales y papel electrográfico</li>
+                        <li>Rakú y técnicas japonesas</li>
+                        <li>Trepas (stencil) con aerógrafo</li>
+                        <li>Acuarela, óleo y escultura</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── PREMIOS ── -->
+<div id="page-premios" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Premios</h2>
+        <div class="page-divider"></div>
+        <div class="premios-list">
+            <div class="premio-item"><div class="premio-year">1958</div><div class="premio-desc"><strong>1er Premio — Belenes de Cerámica</strong><br>Delegación Provincial de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1959</div><div class="premio-desc"><strong>1er Premio — Cerámica</strong><br>Concurso de Pintura al Aire Libre · Delegación Provincial de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1960</div><div class="premio-desc"><strong>1er Premio — Cerámica</strong><br>Concurso de Pintura al Aire Libre · Delegación Provincial de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1961</div><div class="premio-desc"><strong>1er Premio — Acuarela</strong><br>Concurso de Pintura al Aire Libre · Delegación Provincial de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1962</div><div class="premio-desc"><strong>1er Premio — Acuarela</strong><br>Concurso de Pintura al Aire Libre · Delegación Provincial de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1970</div><div class="premio-desc"><strong>1er Premio — Cerámica</strong><br>Concurso-Oposición · Caja de Ahorros de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1971</div><div class="premio-desc"><strong>Premio Extensión</strong><br>Concurso-Oposición · Caja de Ahorros de Valencia</div></div>
+            <div class="premio-item"><div class="premio-year">1977</div><div class="premio-desc"><strong>2º Premio — Óleo</strong><br>Concurso de Pintura · Quart de Poblet</div></div>
+            <div class="premio-item"><div class="premio-year">1990</div><div class="premio-desc"><strong>1er Premio — Cerámica Plana</strong><br>Ayuntamiento de Quart de Poblet</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ── MURALES INSTITUCIONALES ── -->
+<div id="page-murales" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Obras Institucionales</h2>
+        <div class="page-divider"></div>
+        <p style="color:var(--mid);max-width:700px;margin-bottom:3rem;">Murales cerámicos encargados por instituciones públicas y privadas a lo largo de más de cuatro décadas de trayectoria.</p>
+        <table class="murales-table">
+            <thead><tr><th>Año</th><th>Obra</th><th>Ubicación</th></tr></thead>
+            <tbody>
+                <tr><td>2004</td><td>Mural cerámico</td><td>Capilla San Vicente Mártir, Valencia</td></tr>
+                <tr><td>1986</td><td>Mural cerámico</td><td>Los Valles de Sagunto, Valencia</td></tr>
+                <tr><td>1985</td><td>Mural cerámico</td><td>Cementerio de Llíria, Valencia</td></tr>
+                <tr><td>1985</td><td>Mural cerámico</td><td>Biblioteca Pública, Valencia</td></tr>
+                <tr><td>1984</td><td>Mural cerámico</td><td>Monasterio San Pedro de Cardeña, Burgos</td></tr>
+                <tr><td>1984</td><td>Mural cerámico</td><td>Ayuntamiento de Quart de Poblet, Valencia</td></tr>
+                <tr><td>1984</td><td>5 murales cerámicos</td><td>Balneario de Chulilla, Valencia</td></tr>
+                <tr><td>1980</td><td>Mural cerámico</td><td>San José, Costa Rica</td></tr>
+                <tr><td>1971</td><td>Mural cerámico</td><td>Caja de Ahorros, Valencia</td></tr>
+                <tr><td>1970</td><td>Mural cerámico</td><td>La Guardia, Galicia</td></tr>
+                <tr><td>1970</td><td>Mural cerámico</td><td>Caja de Ahorros Valencia — Quart de Poblet</td></tr>
+                <tr><td>1970</td><td>Mural cerámico</td><td>Colegio M.M. Escolapias</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ── EXPOSICIONES ── -->
+<div id="page-exposiciones" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Exposiciones</h2>
+        <div class="page-divider"></div>
+        <div class="expo-tabs">
+            <button class="expo-tab active" data-tab="destacadas">Destacadas</button>
+            <button class="expo-tab" data-tab="individuales">Individuales</button>
+            <button class="expo-tab" data-tab="colectivas">Colectivas</button>
+        </div>
+
+        <!-- DESTACADAS (con imágenes) -->
+        <div class="expo-panel active" id="tab-destacadas">
+            <div class="expo-cards">
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/escola-dart-superior-manises/d5f012_240847bf16bc4415b91c8ef913e536e1.jpg" alt="">
+                        <img src="images/exposiciones/escola-dart-superior-manises/d5f012_3dd3b63996ad4ba396bac8711d0fdfbc.jpg" alt="">
+                        <img src="images/exposiciones/escola-dart-superior-manises/d5f012_9868b405ac724da49a132f1ad7cde667.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">Dic 2014 – Ene 2015</div>
+                        <h3 class="expo-card-title">El Grabado Aplicado al Arte de la Cerámica</h3>
+                        <p class="expo-card-place">Escola d'Art Superior de Cerámica · Manises, Valencia</p>
+                        <p class="expo-card-desc">Exposición individual tras 3 años de investigación. Combina planchas de zinc y cobre con transferencias sobre porcelana y calcomanías de fotopolímeros.</p>
+                    </div>
+                </div>
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/museu-rajoleria-paiporta/d5f012_5ea1f289afc84df88a8d80b12c415830.jpg" alt="">
+                        <img src="images/exposiciones/museu-rajoleria-paiporta/d5f012_df5b9cb8a7d3448fb3869251bbd09dbf.jpg" alt="">
+                        <img src="images/exposiciones/museu-rajoleria-paiporta/d5f012_0631b930e03241968433e78a61d0c356.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">Marzo 2015</div>
+                        <h3 class="expo-card-title">Retratos · El Grabado en la Cerámica</h3>
+                        <p class="expo-card-place">Museu de la Rajoleria · Paiporta, Valencia</p>
+                        <p class="expo-card-desc">~60 obras comisariadas por Ana Tomás Miralles. Fotografías antiguas de familia transformadas en piezas cerámicas únicas.</p>
+                    </div>
+                </div>
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/arte-en-red-manises/d5f012_d5c58a282b174ab79d37593c2c0107c7.jpg" alt="">
+                        <img src="images/exposiciones/arte-en-red-manises/d5f012_5b90bba1cda34783b0847bda24c38e9d.jpg" alt="">
+                        <img src="images/exposiciones/arte-en-red-manises/d5f012_48d78e35e1d745da86d8c1a90e9b4015.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">2015</div>
+                        <h3 class="expo-card-title">Artefactos · Arte en Red</h3>
+                        <p class="expo-card-place">Manises, Valencia</p>
+                        <p class="expo-card-desc">Exposición colectiva del ciclo Arte en Red, con piezas cerámicas bajo el título "Artefactos".</p>
+                    </div>
+                </div>
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/coves-bata-paterna/d5f012_36e6b58ee8ee43e28272d7657639bbb1.jpg" alt="">
+                        <img src="images/exposiciones/coves-bata-paterna/d5f012_1db6ec4e9173435fa0e8f86d9cc785e9.jpg" alt="">
+                        <img src="images/exposiciones/coves-bata-paterna/d5f012_ffec1e13903a45a193d616d52007a81f.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">2007</div>
+                        <h3 class="expo-card-title">El Lenguaje de la Cerámica</h3>
+                        <p class="expo-card-place">Coves del Batà · Paterna, Valencia</p>
+                        <p class="expo-card-desc">Exposición que explora el lenguaje propio de la cerámica como medio de expresión artística.</p>
+                    </div>
+                </div>
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/casa-cultura-cheste/d5f012_9319f58f39574db1896bb92c633ad314.jpg" alt="">
+                        <img src="images/exposiciones/casa-cultura-cheste/d5f012_aac52b10b05f4d72b41a9e42e3ab9e61.jpg" alt="">
+                        <img src="images/exposiciones/casa-cultura-cheste/d5f012_fac72c8287924e58aa3675dc2b631689.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">2006</div>
+                        <h3 class="expo-card-title">La Obra Cerámica</h3>
+                        <p class="expo-card-place">Casa de Cultura · Cheste, Valencia</p>
+                        <p class="expo-card-desc">Exposición antológica con una selección representativa de sus distintas series cerámicas.</p>
+                    </div>
+                </div>
+                <div class="expo-card">
+                    <div class="expo-card-imgs">
+                        <img src="images/exposiciones/casa-cultura-quart-de-poblet/d5f012_8aae141fed2a4a3a9edb6a11af2aa313.jpg" alt="">
+                        <img src="images/exposiciones/casa-cultura-quart-de-poblet/d5f012_0f84b6e1fdd24100b4473d1ca4b0a374.jpg" alt="">
+                    </div>
+                    <div class="expo-card-body">
+                        <div class="expo-card-year">1994</div>
+                        <h3 class="expo-card-title">Maniquí</h3>
+                        <p class="expo-card-place">Casa de Cultura · Quart de Poblet, Valencia</p>
+                        <p class="expo-card-desc">Primera presentación pública de la serie Maniquí, que se convertiría en una de sus obras más reconocibles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INDIVIDUALES -->
+        <div class="expo-panel" id="tab-individuales">
+            <div class="timeline-v">
+                <div class="tl-item"><span class="tl-year">2015</span><div class="tl-title">Retratos · El grabado aplicado al arte de la cerámica (~60 obras)</div><div class="tl-place">Museu de la Rajoleria · Paiporta, Valencia · Comisaria: Ana Tomás Miralles</div></div>
+                <div class="tl-item"><span class="tl-year">2014</span><div class="tl-title">El grabado aplicado al arte de la cerámica</div><div class="tl-place">Escola d'Art Superior de Cerámica · Manises (9 dic 2014 – 20 ene 2015)</div></div>
+                <div class="tl-item"><span class="tl-year">2007</span><div class="tl-title">El lenguaje de la cerámica</div><div class="tl-place">Coves del Batà · Paterna, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2006</span><div class="tl-title">La obra cerámica</div><div class="tl-place">Casa de Cultura · Cheste, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1998</span><div class="tl-title">Exposición individual</div><div class="tl-place">Casa de la Cultura · Chiva, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1997</span><div class="tl-title">Exposición individual</div><div class="tl-place">Quart de Poblet · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1997</span><div class="tl-title">Exposición individual</div><div class="tl-place">Escuela de Cerámica · Manises, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1997</span><div class="tl-title">Exposición individual</div><div class="tl-place">Casa de la Cultura · Burjasot, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1995</span><div class="tl-title">Nacimiento de Cerámica</div><div class="tl-place">Quart de Poblet · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1994</span><div class="tl-title">Maniquí</div><div class="tl-place">Casa de Cultura · Quart de Poblet, Valencia</div></div>
+            </div>
+        </div>
+
+        <!-- COLECTIVAS -->
+        <div class="expo-panel" id="tab-colectivas">
+            <div class="timeline-v">
+                <div class="tl-item"><span class="tl-year">2015</span><div class="tl-title">Arte en Red "Artefactos"</div><div class="tl-place">Manises, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2015</span><div class="tl-title">ANPEC "Nenúfares"</div><div class="tl-place">Jardín Botánico · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2014</span><div class="tl-title">Arte en Red · Homenaje a Arcadio Blasco</div><div class="tl-place">Museo González Martí · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2014</span><div class="tl-title">ANPEC "Retratos"</div><div class="tl-place">Villarreal, Castellón</div></div>
+                <div class="tl-item"><span class="tl-year">2013</span><div class="tl-title">Arte en Red "Maniquíes"</div><div class="tl-place">Atarazanas · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2013</span><div class="tl-title">ANPEC Exposición Nacional</div><div class="tl-place">Zaragoza</div></div>
+                <div class="tl-item"><span class="tl-year">2013</span><div class="tl-title">"20 años no es nada"</div><div class="tl-place">Centro Obrapropia Cultural</div></div>
+                <div class="tl-item"><span class="tl-year">2012</span><div class="tl-title">Arte en Red</div><div class="tl-place">Sala Periódico Levante · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2012</span><div class="tl-title">ANPEC "Zapatos y cuadros"</div><div class="tl-place">Vinalesa, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2011</span><div class="tl-title">ANPEC "Maniquíes"</div><div class="tl-place">Bétera, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2010</span><div class="tl-title">ANPEC "Peonzas"</div><div class="tl-place">Centro Cultural Ruzafa · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2003</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Casa de la Juventud · Quart de Poblet, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2001</span><div class="tl-title">Arte en Red</div><div class="tl-place">Museo de Cerámica González Martí · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">2000</span><div class="tl-title">Observatori — 1er Festival Internacional de Investigación Artística</div><div class="tl-place">Museo de la Ciudad · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1999</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Casa de L'oli · Vila-Real, Castellón</div></div>
+                <div class="tl-item"><span class="tl-year">1996</span><div class="tl-title">I Feria Internacional de Arte</div><div class="tl-place">Franfuter Hoff Gallerie · Mainz, Alemania</div></div>
+                <div class="tl-item"><span class="tl-year">1996</span><div class="tl-title">Obra gráfica, pintura y cerámica</div><div class="tl-place">Sala Punt i Ratlla · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1993</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Casa de Cultura · Quart de Poblet</div></div>
+                <div class="tl-item"><span class="tl-year">1992</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Sala "La Cisterna" · Quart de Poblet</div></div>
+                <div class="tl-item"><span class="tl-year">1991</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Casa de Cultura · Manises, Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1989</span><div class="tl-title">Feria Internacional CEVIDER</div><div class="tl-place">Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1974</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">El Corte Inglés · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1960</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Círculo de Bellas Artes · Valencia</div></div>
+                <div class="tl-item"><span class="tl-year">1958</span><div class="tl-title">Exposición colectiva</div><div class="tl-place">Ateneo Mercantil · Valencia</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── NOTICIAS ── -->
+<div id="page-noticias" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Noticias</h2>
+        <div class="page-divider"></div>
+        <div class="noticias-grid">
+            <div class="noticia-card">
+                <span class="noticia-tag">Exposición</span>
+                <h3 class="noticia-title">Lola Miralles, reinventando la cerámica en Manises</h3>
+                <p class="noticia-desc">Totenart publica una reseña sobre la exposición individual de Lola Miralles en la Escuela Superior de Cerámica de Manises, inaugurada el 9 de diciembre de 2014.</p>
+                <a class="noticia-link" href="https://totenart.com/noticias/lola-miralles-exposicion/" target="_blank">Leer artículo ↗</a>
+                <p class="noticia-source">Totenart Noticias de Arte</p>
+            </div>
+            <div class="noticia-card">
+                <span class="noticia-tag">Exposición</span>
+                <h3 class="noticia-title">Exposición de Dolores Miralles en Manises</h3>
+                <p class="noticia-desc">Infocerámica anuncia la exposición "Retratos. El grabado aplicado al arte de la Cerámica" en la EASC de Manises, con obras que fusionan fotografías familiares con técnicas cerámicas.</p>
+                <a class="noticia-link" href="https://www.infoceramica.com/2014/12/05/exposicion-de-dolores-miralles/" target="_blank">Leer artículo ↗</a>
+                <p class="noticia-source">Infocerámica · Diciembre 2014</p>
+            </div>
+            <div class="noticia-card">
+                <span class="noticia-tag">Exposición</span>
+                <h3 class="noticia-title">El retrato y el grabado en el Museu de la Rajoleria</h3>
+                <p class="noticia-desc">Infocerámica cubre la exposición de Lola Miralles en el Museu de la Rajoleria de Paiporta, inaugurada el 3 de marzo de 2015, con cerca de 60 obras.</p>
+                <a class="noticia-link" href="http://www.infoceramica.com/2015/03/lola-miralles/" target="_blank">Leer artículo ↗</a>
+                <p class="noticia-source">Infocerámica · Marzo 2015</p>
+            </div>
+            <div class="noticia-card">
+                <span class="noticia-tag">Prensa local</span>
+                <h3 class="noticia-title">Exposición individual en la Escuela Superior de Cerámica de Manises</h3>
+                <p class="noticia-desc">El Periódico de Manises informa sobre la inauguración de la exposición individual de Lola Miralles Martí en la sala Alfons Blat de la Escuela Superior de Cerámica.</p>
+                <a class="noticia-link" href="https://www.elperiodic.com/manises/exposicion-individual-lola-miralles-marti-escuela-superior-ceramica-manises_341938" target="_blank">Leer artículo ↗</a>
+                <p class="noticia-source">El Periódic · Manises</p>
+            </div>
+            <div class="noticia-card">
+                <span class="noticia-tag">Taller</span>
+                <h3 class="noticia-title">Nuevo Taller de Trepas dirigido por Lola Miralles</h3>
+                <p class="noticia-desc">Totenart anuncia un taller de trepas cerámicas impartido por Lola Miralles y Karine Pascual en Quart de Poblet. Solo 10 plazas disponibles.</p>
+                <a class="noticia-link" href="https://totenart.com/noticias/taller-de-trepas-lola-miralles/" target="_blank">Leer artículo ↗</a>
+                <p class="noticia-source">Totenart Noticias de Arte</p>
+            </div>
+            <div class="noticia-card">
+                <span class="noticia-tag">Agenda cultural</span>
+                <h3 class="noticia-title">Retrats · El gravat aplicat l'art de la ceràmica</h3>
+                <p class="noticia-desc">Arteinformado registra la exposición de Dolores Miralles en el Museo de la Rajoleria de Paiporta (3-14 marzo 2015), comisariada por Ana Tomás Miralles.</p>
+                <a class="noticia-link" href="https://www.arteinformado.com/agenda/f/dolores-miralles-retrats-el-gravata-aplicat-lart-de-la-cermica-103771" target="_blank">Ver en Arteinformado ↗</a>
+                <p class="noticia-source">Arteinformado · Marzo 2015</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── CONTACTO ── -->
+<div id="page-contacto" class="page">
+    <div class="page-inner">
+        <h2 class="page-title">Contacto</h2>
+        <div class="page-divider"></div>
+        <div class="contacto-grid">
+            <div>
+                <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:2rem;">Dolores Miralles Martí</h3>
+                <div class="contact-info-block">
+                    <div class="contact-row"><span class="contact-label">Email</span><span class="contact-val"><a href="mailto:lolamirallesmarti@gmail.com">lolamirallesmarti@gmail.com</a></span></div>
+                    <div class="contact-row"><span class="contact-label">Teléfono</span><span class="contact-val">645 78 89 33</span></div>
+                    <div class="contact-row"><span class="contact-label">Ubicación</span><span class="contact-val">Valencia, España</span></div>
+                </div>
+                <div class="social-row">
+                    <a href="https://www.pinterest.com/dmirallesmarti/" target="_blank" title="Pinterest"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+                    <a href="https://www.facebook.com/dolores.mirallesmarti" target="_blank" title="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="http://lolamiralles.blogspot.com.es/" target="_blank" title="Blog"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M21.976 24H2.026C.9 24 0 23.1 0 21.976V2.026C0 .9.9 0 2.025 0H22.05C23.1 0 24 .9 24 2.025v19.95C24 23.1 23.1 24 21.976 24zM12 3.975H9c-2.775 0-5.025 2.25-5.025 5.025v6c0 2.774 2.25 5.024 5.025 5.024h6c2.774 0 5.024-2.25 5.024-5.024v-3c0-.6-.45-1.05-1.05-1.05H18c-.6 0-1.05.45-1.05 1.05 0 1.65-1.35 3-3 3h-3c-1.65 0-3-1.35-3-3v-3c0-1.65 1.35-3 3-3h3c.6 0 1.05-.45 1.05-1.05 0-.6-.45-1.05-1.05-1.05z"/></svg></a>
+                </div>
+            </div>
+            <div class="contact-form-box">
+                <form id="contact-form">
+                    <div class="form-group"><label>Nombre</label><input type="text" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" required></div>
+                    <div class="form-group"><label>Mensaje</label><textarea required></textarea></div>
+                    <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                </form>
+                <div id="form-ok" style="display:none;text-align:center;padding:2rem;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);">Gracias por tu mensaje.<br>Te contactaré pronto.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- Lightbox -->
+<div id="lightbox">
+    <button id="lb-close">&#215;</button>
+    <button id="lb-prev">&#8592;</button>
+    <img id="lb-img" src="" alt="">
+    <button id="lb-next">&#8594;</button>
+    <div id="lb-caption"></div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function navigate(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelector(`nav.sidebar-nav a[data-page="${pageId}"]`).classList.add('active');
+    document.getElementById('main').scrollTop = 0;
+    window.scrollTo(0,0);
+    // Close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+// ── GALLERY FILTERS ──
+const galleryItems = document.querySelectorAll('.gallery-item');
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        galleryItems.forEach(item => item.classList.toggle('hidden', item.dataset.series !== f));
+    });
+});
+// Init: show Retratos
+galleryItems.forEach(item => { if(item.dataset.series !== 'Retratos') item.classList.add('hidden'); });
+
+// ── EXPO TABS ──
+document.querySelectorAll('.expo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.expo-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.expo-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+});
+
+// ── LIGHTBOX ──
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-caption');
+let lbPool = [], lbIdx = 0;
+
+function openLb(imgs, idx) {
+    lbPool = imgs; lbIdx = idx;
+    lbImg.src = lbPool[lbIdx].src;
+    lbCap.textContent = lbPool[lbIdx].alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+function lbMove(d) {
+    lbIdx = (lbIdx + d + lbPool.length) % lbPool.length;
+    lbImg.src = lbPool[lbIdx].src;
+    lbCap.textContent = lbPool[lbIdx].alt || '';
+}
+
+document.getElementById('lb-close').onclick = closeLb;
+document.getElementById('lb-prev').onclick = () => lbMove(-1);
+document.getElementById('lb-next').onclick = () => lbMove(1);
+lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') lbMove(-1);
+    if (e.key === 'ArrowRight') lbMove(1);
+});
+
+// Gallery lightbox
+galleryItems.forEach((item) => {
+    item.addEventListener('click', () => {
+        const visible = [...galleryItems].filter(i => !i.classList.contains('hidden'));
+        const idx = visible.indexOf(item);
+        openLb(visible.map(i => i.querySelector('img')), idx);
+    });
+});
+
+// Expo card images lightbox
+document.querySelectorAll('.expo-card-imgs').forEach(grid => {
+    const imgs = [...grid.querySelectorAll('img')];
+    imgs.forEach((img, i) => img.addEventListener('click', () => openLb(imgs, i)));
+});
+
+// ── CONTACT FORM ──
+document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-ok').style.display = 'block';
+});
+</script>
+</body>
+</html>
